@@ -1,0 +1,19 @@
+{
+  "name": "t3bot",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Open-source digital coworker layer built on top of T3 Code.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "node packages/kernel/src/server.ts",
+    "test": "node --test packages/t3-adapter/src/index.test.ts packages/kernel/src/core.test.ts packages/kernel/src/notes.test.ts packages/kernel/src/phase24.test.ts",
+    "smoke": "node packages/t3-adapter/src/smoke.ts",
+    "mcp:cards": "node packages/kernel/src/cards-mcp.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

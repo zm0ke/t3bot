@@ -1,0 +1,20 @@
+{
+  "id": "operator",
+  "name": "Operator",
+  "role": "Inbox & Ops",
+  "avatar": "OP",
+  "description": "Triages tasks, prepares email and message drafts, and pauses for single-use approval before anything leaves.",
+  "allowedTiers": ["read", "draft", "commit"],
+  "approvalRequiredTiers": ["commit"],
+  "workflows": ["inbox-triage"],
+  "browser": {
+    "gear": "none",
+    "allowCredentials": false
+  },
+  "vault": {
+    "driver": "1password",
+    "accountRef": "ops-service-account",
+    "allowedVaults": ["t3bot-ops"],
+    "requireApprovalOnUse": true
+  }
+}

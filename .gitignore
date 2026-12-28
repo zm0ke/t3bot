@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.data/
+.env
+.env.*
+*.token
+*.key
+*.pem
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store

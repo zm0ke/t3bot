@@ -1,0 +1,79 @@
+/* t3bot design tokens — matte obsidian, monochrome, signal color only in dots or key actions */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0f0f10;
+  --bg-rail: #0f0f10;
+  --bg-elevated: #19191b;
+  --bg-hover: #1e1e21;
+  --bg-active: #252528;
+  --bg-bot-bubble: #1b1b1e;
+  --bg-user-bubble: #252528;
+  --backdrop: rgba(0, 0, 0, 0.7);
+
+  /* Hairlines */
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* High-contrast neutral inks (>= 4.5:1 on #0f0f10) */
+  --ink: #f0f0f2;
+  --ink-secondary: #b8b8c0;
+  --ink-muted: #93939c;
+  --ink-inverse: #0f0f10;
+
+  /* Signal colors — used strictly for quiet dots, switches, and key actions */
+  --live: #6ad3a0;
+  --amber: #e2a84b;
+  --amber-soft: rgba(226, 168, 75, 0.14);
+  --amber-line: rgba(226, 168, 75, 0.42);
+  --gate: #8eb4ff;
+  --accent-blue: #1d85ff;
+  --danger: #ec7a7a;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-card: 200ms;
+  --dur-breathe: 2200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

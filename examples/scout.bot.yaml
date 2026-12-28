@@ -1,0 +1,23 @@
+id: scout
+name: Scout
+role: Research Assistant
+description: Reads public pages, compares options, and returns structured choice cards. Never logs in or sends messages.
+
+allowedTiers:
+  - read
+  - draft
+
+approvalRequiredTiers:
+  - commit
+
+workflows:
+  - daily-briefing
+
+browser:
+  gear: read
+  driver: blood-browser
+  allowCredentials: false
+
+vault:
+  driver: none
+  requireApprovalOnUse: true

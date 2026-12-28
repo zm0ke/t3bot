@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node 22 checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: node --test
+
+      - name: Validate JSON files
+        run: |
+          node --input-type=module -e '
+            import { readFileSync, readdirSync } from "node:fs";
+            const botFiles = readdirSync("examples/bots")
+              .filter((name) => name.endsWith(".json"))
+              .sort()
+              .map((name) => `examples/bots/${name}`);
+            const files = ["package.json", ...botFiles];
+            for (const file of files) {
+              JSON.parse(readFileSync(file, "utf8"));
+              console.log(`valid JSON: ${file}`);
+            }
+          '
+
+      - name: Verify no secret tokens are tracked
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Patterns are split so this workflow file never matches its own scan.
+          patterns=(
+            "ghp_""[A-Za-z0-9]{20,}"
+            "gho_""[A-Za-z0-9]{20,}"
+            "ghu_""[A-Za-z0-9]{20,}"
+            "ghs_""[A-Za-z0-9]{20,}"
+            "github_pat_""[A-Za-z0-9_]{20,}"
+            "(sk-ant-[A-Za-z0-9_-]{20,})|(sk-proj-[A-Za-z0-9_-]{20,})|(sk-[A-Za-z0-9]{20,})"
+            "AKIA""[0-9A-Z]{16}"
+            "xox""[baprs]-[A-Za-z0-9-]{10,}"
+            "ops_""[A-Za-z0-9_-]{30,}"
+            "-----BEGIN ""[A-Z ]*PRIVATE KEY-----"
+          )
+
+          failed=0
+          while IFS= read -r -d '' file; do
+            for pattern in "${patterns[@]}"; do
+              if grep -InE -- "$pattern" "$file"; then
+                failed=1
+              fi
+            done
+          done < <(git ls-files -z)
+
+          secret_files="$(git ls-files | grep -E '(^|/)\.env($|\.(local|production|development|test|staging))$|\.(pem|key|p12|pfx|token)$' || true)"
+          if [ -n "$secret_files" ]; then
+            echo "Secret-bearing files must not be tracked:"
+            echo "$secret_files"
+            failed=1
+          fi
+
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::Potential secret detected in tracked files. Remove it, rotate it at the source, and rewrite history if needed."
+            exit 1
+          fi
+          echo "No tracked secrets detected."

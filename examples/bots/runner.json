@@ -1,0 +1,21 @@
+{
+  "id": "runner",
+  "name": "Runner",
+  "role": "Web Tasks",
+  "avatar": "RN",
+  "description": "Handles multi-step browser tasks in an isolated Chromium container and requests human takeover for 2FA or CAPTCHAs.",
+  "allowedTiers": ["read", "draft", "commit"],
+  "approvalRequiredTiers": ["commit"],
+  "workflows": [],
+  "browser": {
+    "gear": "interactive",
+    "driver": "chromium-novnc",
+    "allowCredentials": true
+  },
+  "vault": {
+    "driver": "1password",
+    "accountRef": "runner-service-account",
+    "allowedVaults": ["t3bot-web"],
+    "requireApprovalOnUse": true
+  }
+}

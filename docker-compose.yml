@@ -1,0 +1,48 @@
+services:
+  t3bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: t3bot:local
+    restart: unless-stopped
+    # Published to the host loopback only. T3BOT_HOST=0.0.0.0 inside the container
+    # exists solely so Docker port forwarding can reach the kernel.
+    ports:
+      - "127.0.0.1:3890:3890"
+    environment:
+      NODE_ENV: production
+      T3BOT_HOST: 0.0.0.0
+      T3BOT_PORT: "3890"
+      # T3 Code on the host defaults to 127.0.0.1:3773, which is unreachable from
+      # inside the container. Point this at a reachable address (and keep T3 Code
+      # bound to a trusted interface / behind its auth):
+      # T3BOT_T3_UI_URL: http://host.docker.internal:3773
+      # T3BOT_DEFAULT_PROJECT: /workspace/my-t3-project
+      # T3BOT_BOTS_DIR: /app/examples/bots
+      # Path to a mounted 0600 token file; never put raw tokens in this file.
+      # T3BOT_T3_TOKEN_PATH: /run/secrets/t3-session.token
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - t3bot-data:/app/.data
+    # Optional: load custom bots or provide secrets from your host.
+    # volumes:
+    #   - ./examples/bots:/app/examples/bots:ro
+    #   - ${HOME}/.config/t3/session.token:/run/secrets/t3-session.token:ro
+    # env_file:
+    #   - .env
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3890/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  t3bot-data:
